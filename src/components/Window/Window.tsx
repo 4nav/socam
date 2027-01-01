@@ -1,5 +1,4 @@
 import type { PointerEvent as RPointerEvent, ReactNode } from "react";
-import { Minus, Square, X } from "lucide-react";
 import { useDesktop, type WindowState } from "../../store/desktopStore";
 import "./Window.css";
 
@@ -30,8 +29,7 @@ export default function Window({
   children: ReactNode;
 }) {
   const active = useDesktop((s) => s.focusedId === win.id);
-  const { focus, close, minimize, toggleMaximize, setBounds } =
-    useDesktop.getState();
+  const { focus, close, toggleMaximize, setBounds } = useDesktop.getState();
 
   const startDrag = (e: RPointerEvent) => {
     if (win.maximized) return;
@@ -94,24 +92,14 @@ export default function Window({
         onPointerDown={startDrag}
         onDoubleClick={() => toggleMaximize(win.id)}
       >
-        <span className="window-title">{win.title}</span>
-        <div
-          className="window-controls"
+        <button
+          className="close"
+          aria-label="Close"
           onPointerDown={(e) => e.stopPropagation()}
           onDoubleClick={(e) => e.stopPropagation()}
-        >
-          <button className="window-btn" onClick={() => minimize(win.id)}>
-            <Minus size={12} strokeWidth={3} />
-          </button>
-
-          <button className="window-btn" onClick={() => toggleMaximize(win.id)}>
-            <Square size={10} strokeWidth={3} />
-          </button>
-
-          <button className="window-btn close" onClick={() => close(win.id)}>
-            <X size={13} strokeWidth={3} />
-          </button>
-        </div>
+          onClick={() => close(win.id)}
+        />
+        <span className="window-title">{win.title}</span>
       </div>
 
       <div className="window-body">{children}</div>

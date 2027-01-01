@@ -49,7 +49,7 @@ body {
 }
 
 .icon i {
-  display: lock;
+  display: block;
   width: 32px;
   height: 26px;
   border: 2px solid #000;
