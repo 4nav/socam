@@ -17,14 +17,12 @@ export default function Finder({ win }: { win: WindowState }) {
         <button
           key={child.name}
           onDoubleClick={() => {
-            if (isFolder(child)) {
-              open("explorer", {
-                title: child.name,
-                props: {
-                  path: [...path, child.name],
-                },
-              });
-            }
+            open(isFolder(child) ? "explorer" : "notepad", {
+              title: child.name,
+              props: {
+                path: [...path, child.name],
+              },
+            });
           }}
         >
           <i className={isFolder(child) ? "folder" : "file"} />

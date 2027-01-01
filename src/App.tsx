@@ -3,6 +3,8 @@ import Window from "./components/Window/Window";
 import { useEffect } from "react";
 import { useFS } from "./store/fsStore";
 import Finder from "./apps/Finder";
+import Notepad from "./apps/Notepad";
+import Menu from "./components/Menu";
 
 export default function App() {
   const windows = useDesktop((s) => s.windows);
@@ -14,13 +16,7 @@ export default function App() {
 
   return (
     <>
-      <header className="menubar">
-        <img src="/apple-logo.png" alt="Apple menu" className="apple" />
-        <span>File</span>
-        <span>Edit</span>
-        <span>View</span>
-        <span>Special</span>
-      </header>
+      <Menu />
       <main className="desktop">
         <button
           className="icon"
@@ -31,7 +27,7 @@ export default function App() {
         </button>
         {windows.map((w) => (
           <Window key={w.id} win={w}>
-            <Finder win={w} />
+            {w.appId === "notepad" ? <Notepad win={w} /> : <Finder win={w} />}
           </Window>
         ))}
       </main>
