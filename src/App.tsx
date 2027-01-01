@@ -5,6 +5,7 @@ import { useFS } from "./store/fsStore";
 import Finder from "./apps/Finder";
 import Notepad from "./apps/Notepad";
 import Menu from "./components/Menu";
+import Puzzle from "./apps/Puzzle";
 
 export default function App() {
   const windows = useDesktop((s) => s.windows);
@@ -27,7 +28,13 @@ export default function App() {
         </button>
         {windows.map((w) => (
           <Window key={w.id} win={w}>
-            {w.appId === "notepad" ? <Notepad win={w} /> : <Finder win={w} />}
+            {w.appId === "puzzle" ? (
+              <Puzzle />
+            ) : w.appId === "notepad" ? (
+              <Notepad win={w} />
+            ) : (
+              <Finder win={w} />
+            )}
           </Window>
         ))}
       </main>

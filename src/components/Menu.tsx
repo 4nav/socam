@@ -54,6 +54,20 @@ function selectAll() {
 }
 
 const MENUS: Record<string, [string, () => void][]> = {
+  Apple: [
+    [
+      "Puzzle",
+      () =>
+        useDesktop.getState().open("puzzle", {
+          title: "Puzzle",
+          bounds: {
+            width: 240,
+            height: 260,
+          },
+        }),
+    ],
+  ],
+
   File: [
     ["New Folder", () => create("mkdir", "untitled folder")],
     ["New Text File", () => create("touch", "untitled")],
@@ -88,14 +102,17 @@ export default function Menu() {
 
   return (
     <header className="menubar" onMouseDown={(e) => e.preventDefault()}>
-      <img src="/apple-logo.png" alt="Apple menu" className="apple" />
       {Object.entries(MENUS).map(([title, items]) => (
         <div key={title} className="menu">
           <button
             className={openMenu === title ? "open" : ""}
             onClick={() => setOpenMenu(openMenu === title ? null : title)}
           >
-            {title}
+            {title === "Apple" ? (
+              <img src="/apple-logo.png" alt="Apple menu" className="apple" />
+            ) : (
+              title
+            )}
           </button>
           {openMenu === title && (
             <ul>

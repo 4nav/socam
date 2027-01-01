@@ -8,7 +8,8 @@ export type AppId =
   | "calculator"
   | "paint"
   | "settings"
-  | "imageviewer";
+  | "imageviewer"
+  | "puzzle";
 
 export type Bounds = { x: number; y: number; width: number; height: number };
 

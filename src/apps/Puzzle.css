@@ -1,0 +1,23 @@
+.puzzle {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.puzzle button {
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font: inherit;
+}
+
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  grid-auto-rows: 40px;
+  border: 1px solid #000;
+}
+
+.puzzle-grid .gap {
+  background: #000;
+}

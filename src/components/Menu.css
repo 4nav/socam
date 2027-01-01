@@ -45,3 +45,7 @@
   position: fixed;
   inset: 24px 0 0;
 }
+
+.menu button.open .apple {
+  filter: invert(1);
+}
