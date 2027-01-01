@@ -1,0 +1,40 @@
+.finder {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 16px;
+}
+
+.finder button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 88px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #000;
+  font: inherit;
+}
+
+.finder button:focus {
+  background: #000;
+  color: #fff;
+}
+
+.finder i {
+  display: block;
+  width: 32px;
+  height: 26px;
+  border: 2px solid #000;
+  background: #fff;
+}
+
+.finder i.folder {
+  border-top-width: 7px;
+}
+
+.finder i.file {
+  width: 24px;
+  height: 30px;
+}

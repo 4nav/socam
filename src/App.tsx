@@ -1,9 +1,16 @@
 import { useDesktop } from "./store/desktopStore";
 import Window from "./components/Window/Window";
+import { useEffect } from "react";
+import { useFS } from "./store/fsStore";
+import Finder from "./apps/Finder";
 
 export default function App() {
   const windows = useDesktop((s) => s.windows);
   const open = useDesktop((s) => s.open);
+
+  useEffect(() => {
+    void useFS.getState().init();
+  }, []);
 
   return (
     <>
@@ -24,7 +31,7 @@ export default function App() {
         </button>
         {windows.map((w) => (
           <Window key={w.id} win={w}>
-            hello
+            <Finder win={w} />
           </Window>
         ))}
       </main>
