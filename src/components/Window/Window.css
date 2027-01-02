@@ -110,3 +110,23 @@
   right: -4px;
   cursor: nwse-resize;
 }
+
+.window.accessory {
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+}
+
+.accessory .window-titlebar,
+.window.accessory.window:not(.active) .window-titlebar {
+  background: #000;
+  color: #fff;
+}
+
+.accessory .window-title {
+  background: none;
+}
+
+.accessory .window-body {
+  padding: 0;
+  overflow: hidden;
+}

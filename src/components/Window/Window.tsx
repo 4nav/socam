@@ -29,6 +29,7 @@ export default function Window({
   children: ReactNode;
 }) {
   const active = useDesktop((s) => s.focusedId === win.id);
+  const accessory = win.appId === "calculator";
   const { focus, close, toggleMaximize, setBounds } = useDesktop.getState();
 
   const startDrag = (e: RPointerEvent) => {
@@ -74,6 +75,7 @@ export default function Window({
 
   const cls = [
     "window",
+    accessory && "accessory",
     active && "active",
     win.maximized && "maximized",
     win.minimized && "minimized",
@@ -90,7 +92,7 @@ export default function Window({
       <div
         className="window-titlebar"
         onPointerDown={startDrag}
-        onDoubleClick={() => toggleMaximize(win.id)}
+        onDoubleClick={() => !accessory && toggleMaximize(win.id)}
       >
         <button
           className="close"
@@ -105,6 +107,7 @@ export default function Window({
       <div className="window-body">{children}</div>
 
       {!win.maximized &&
+        !accessory &&
         DIRS.map((d) => (
           <div
             key={d}

@@ -18,6 +18,7 @@ export default function Finder({ win }: { win: WindowState }) {
         .filter((child) => path.length > 0 || child.name !== TRASH)
         .map((child) => (
           <button
+            draggable
             key={child.name}
             onDragStart={(e) =>
               e.dataTransfer.setData(
