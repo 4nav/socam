@@ -62,8 +62,8 @@ const MENUS: Record<string, [string, () => void][]> = {
         useDesktop.getState().open("calculator", {
           title: "Calculator",
           bounds: {
-            width: 175,
-            height: 255,
+            width: 200,
+            height: 306,
           },
         }),
     ],

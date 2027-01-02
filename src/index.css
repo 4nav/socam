@@ -3,10 +3,15 @@
   margin: 0;
 }
 
+@font-face {
+  font-family: Chicago;
+  src: url("/ChicagoFLF.woff2") format("woff2");
+}
+
 body {
   font:
-    bold 14px Geneva,
-    Verdana,
+    16px Chicago,
+    Geneva,
     sans-serif;
   overflow: hidden;
   user-select: none;
@@ -24,7 +29,8 @@ body {
 
 .desktop {
   height: calc(100vh - 24px);
-  background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+  background: repeating-conic-gradient(#1c1d1b 0 25%, #e6e7e2 0 50%) 0 0 / 2px
+    2px;
   position: relative;
 }
 

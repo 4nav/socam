@@ -1,45 +1,32 @@
 .calculator {
-  display: grid;
-  grid-template-columns: repeat(4, 32px);
-  grid-auto-rows: 28px;
-  justify-content: center;
-  align-content: start;
-  gap: 8px;
-  height: 100%;
-  padding: 10px;
-  background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+  position: relative;
+  width: 198px;
+  height: 282px;
+  background: url("/calculator.png");
 }
 
 .calculator output,
 .calculator button {
-  border: 1px solid #000;
-  border-radius: 4px;
-  background: #fff;
-  color: #000;
+  position: absolute;
 }
 
 .calculator output {
-  grid-column: 1/-1;
+  left: 16px;
+  top: 16px;
+  width: 162px;
+  height: 34px;
   padding: 0 6px;
-  line-height: 26px;
+  line-height: 34px;
   text-align: right;
   overflow: hidden;
+  background: #fff;
 }
 
 .calculator button {
-  border-radius: 5px;
-  box-shadow: 1px 1px 0 #000;
-  font: inherit;
-}
-
-.calculator button:nth-of-type(16) {
-  grid-row: span 2;
-}
-.calculator button:nth-of-type(17) {
-  grid-row: span 2;
+  border: 0;
+  background: transparent;
 }
 
 .calculator button:active {
-  background: #000;
-  color: #fff;
+  backdrop-filter: invert(1);
 }

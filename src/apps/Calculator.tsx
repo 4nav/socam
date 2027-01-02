@@ -1,25 +1,34 @@
 import { useState } from "react";
 import "./Calculator.css";
 
-const KEYS = [
-  "C",
-  "E",
-  "=",
-  "*",
-  "7",
-  "8",
-  "9",
-  "/",
-  "4",
-  "5",
-  "6",
-  "-",
-  "1",
-  "2",
-  "3",
-  "+",
-  "0",
-  ".",
+const COLS = [16, 59, 101, 144];
+const ROWS = [62, 105, 148, 190, 233];
+
+const KEYS: [string, number, number, number?, number?][] = [
+  ...[
+    "C",
+    "E",
+    "/",
+    "*",
+    "7",
+    "8",
+    "9",
+    "-",
+    "4",
+    "5",
+    "6",
+    "+",
+    "1",
+    "2",
+    "3",
+  ].map((k, i): [string, number, number] => [
+    k,
+    COLS[i % 4],
+    ROWS[Math.floor(i / 4)],
+  ]),
+  ["=", COLS[3], ROWS[3], 34, 73],
+  ["0", COLS[0], ROWS[4], 77],
+  [".", COLS[2], ROWS[4]],
 ];
 
 type State = {
@@ -50,16 +59,13 @@ function press(s: State, key: string): State {
 
   if (key === "E") {
     if (s.fresh || s.display.includes("e")) return s;
-    return {
-      ...s,
-      display: s.display + "e",
-    };
+    return { ...s, display: s.display + "e" };
   }
 
-  if (/[0-9]/.test(key)) {
+  if (/[0-9.]/.test(key)) {
     const base = s.fresh ? "0" : s.display;
 
-    if (key === "." && base.includes(".")) return s;
+    if (key === "." && /[.e]/.test(base)) return s;
 
     const display = base === "0" && key !== "." ? key : base + key;
 
@@ -77,7 +83,7 @@ function press(s: State, key: string): State {
     };
   }
 
-  const res = apply(s.acc, s.op, Number(s.display));
+  const res = apply(s.acc, s.op, Number(s.display.replace(/e$/, "")));
 
   if (!Number.isFinite(res)) {
     return {
@@ -101,12 +107,17 @@ export default function Calculator() {
 
   return (
     <div className="calculator">
-      <output>{state.display}</output>
+      <output>
+        {state.display} {state.fresh && state.op}
+      </output>
 
-      {KEYS.map((k) => (
-        <button key={k} onClick={() => setState((s) => press(s, k))}>
-          {k}
-        </button>
+      {KEYS.map(([k, left, top, width = 34, height = 30], i) => (
+        <button
+          key={i}
+          aria-label={k}
+          style={{ left, top, width, height }}
+          onClick={() => setState((s) => press(s, k))}
+        />
       ))}
     </div>
   );
