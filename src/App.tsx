@@ -6,6 +6,7 @@ import Finder from "./apps/Finder";
 import Notepad from "./apps/Notepad";
 import Menu from "./components/Menu";
 import Puzzle from "./apps/Puzzle";
+import { DRAG_TYPE, TRASH, ensureTrash, moveToTrash } from "./filesystem/trash";
 
 export default function App() {
   const windows = useDesktop((s) => s.windows);
@@ -25,6 +26,29 @@ export default function App() {
         >
           <i />
           Finder
+        </button>
+        <button
+          className="icon trash"
+          onDoubleClick={() => {
+            ensureTrash();
+            open("explorer", {
+              title: TRASH,
+              props: {
+                path: [TRASH],
+              },
+            });
+          }}
+          onDragOver={(e) => {
+            if (e.dataTransfer.types.includes(DRAG_TYPE)) e.preventDefault();
+          }}
+          onDrop={(e) => {
+            e.preventDefault();
+            const data = e.dataTransfer.getData(DRAG_TYPE);
+            if (data) moveToTrash(JSON.parse(data));
+          }}
+        >
+          <i />
+          Trash
         </button>
         {windows.map((w) => (
           <Window key={w.id} win={w}>

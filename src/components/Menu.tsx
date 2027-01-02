@@ -3,6 +3,7 @@ import { useDesktop } from "../store/desktopStore";
 import { useFS } from "../store/fsStore";
 import { getNode } from "../filesystem/filesystem";
 import "./Menu.css";
+import { emptyTrash } from "../filesystem/trash";
 
 function create(kind: "mkdir" | "touch", name: string) {
   const { windows, focusedId } = useDesktop.getState();
@@ -94,7 +95,10 @@ const MENUS: Record<string, [string, () => void][]> = {
       },
     ],
   ],
-  Special: [["Restart", () => location.reload()]],
+  Special: [
+    ["Restart", () => location.reload()],
+    ["Empty Trash", emptyTrash],
+  ],
 };
 
 export default function Menu() {

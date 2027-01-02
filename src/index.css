@@ -55,3 +55,15 @@ body {
   border: 2px solid #000;
   border-top-width: 7px;
 }
+
+.icon.trash {
+  top: auto;
+  bottom: 16px;
+}
+
+.icon.trash i {
+  width: 24px;
+  height: 30px;
+  border-top-width: 5px;
+  border-radius: 0 0 4px 4px;
+}

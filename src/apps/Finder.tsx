@@ -2,6 +2,7 @@ import { useFS } from "../store/fsStore";
 import { useDesktop, type WindowState } from "../store/desktopStore";
 import { getNode, isFolder } from "../filesystem/filesystem";
 import "./Finder.css";
+import { DRAG_TYPE, TRASH } from "../filesystem/trash";
 
 export default function Finder({ win }: { win: WindowState }) {
   const root = useFS((s) => s.root);
@@ -13,22 +14,30 @@ export default function Finder({ win }: { win: WindowState }) {
 
   return (
     <div className="finder">
-      {Object.values(node.children).map((child) => (
-        <button
-          key={child.name}
-          onDoubleClick={() => {
-            open(isFolder(child) ? "explorer" : "notepad", {
-              title: child.name,
-              props: {
-                path: [...path, child.name],
-              },
-            });
-          }}
-        >
-          <i className={isFolder(child) ? "folder" : "file"} />
-          {child.name}
-        </button>
-      ))}
+      {Object.values(node.children)
+        .filter((child) => path.length > 0 || child.name !== TRASH)
+        .map((child) => (
+          <button
+            key={child.name}
+            onDragStart={(e) =>
+              e.dataTransfer.setData(
+                DRAG_TYPE,
+                JSON.stringify([...path, child.name]),
+              )
+            }
+            onDoubleClick={() => {
+              open(isFolder(child) ? "explorer" : "notepad", {
+                title: child.name,
+                props: {
+                  path: [...path, child.name],
+                },
+              });
+            }}
+          >
+            <i className={isFolder(child) ? "folder" : "file"} />
+            {child.name}
+          </button>
+        ))}
     </div>
   );
 }
