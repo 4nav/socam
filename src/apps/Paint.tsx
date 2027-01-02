@@ -28,14 +28,14 @@ export default function Paint() {
 
     return {
       x: Math.floor(e.clientX - box.left - 1),
-      y: Math.floor(e.clientY - box.left - 1),
+      y: Math.floor(e.clientY - box.top - 1),
     };
   };
 
   const stroke = (a: Point, b: Point) => {
     const ctx = context();
     const sz = tool === "pencil" ? 1 : 12;
-    const steps = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    const steps = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y), 1);
 
     ctx.fillStyle = tool === "pencil" ? "#000" : "#fff";
 
