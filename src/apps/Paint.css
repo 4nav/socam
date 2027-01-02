@@ -1,0 +1,29 @@
+.paint {
+  display: grid;
+  justify-self: start;
+  gap: 8px;
+}
+
+.paint-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.paint-tools button {
+  border: 1px solid #000;
+  padding: 2px 8px;
+  background: #fff;
+  color: #000;
+  font: inherit;
+}
+
+.paint-tools button.selected {
+  background: #000;
+  color: #fff;
+}
+
+.paint canvas {
+  border: 1px solid #000;
+  cursor: crosshair;
+  touch-action: none;
+}

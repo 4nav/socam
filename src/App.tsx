@@ -7,6 +7,7 @@ import Notepad from "./apps/Notepad";
 import Menu from "./components/Menu";
 import Puzzle from "./apps/Puzzle";
 import Calculator from "./apps/Calculator";
+import Paint from "./apps/Paint";
 import { DRAG_TYPE, TRASH, ensureTrash, moveToTrash } from "./filesystem/trash";
 
 export default function App() {
@@ -53,7 +54,9 @@ export default function App() {
         </button>
         {windows.map((w) => (
           <Window key={w.id} win={w}>
-            {w.appId === "calculator" ? (
+            {w.appId === "paint" ? (
+              <Paint />
+            ) : w.appId === "calculator" ? (
               <Calculator />
             ) : w.appId === "puzzle" ? (
               <Puzzle />

@@ -57,6 +57,17 @@ function selectAll() {
 const MENUS: Record<string, [string, () => void][]> = {
   Apple: [
     [
+      "MacPaint",
+      () =>
+        useDesktop.getState().open("paint", {
+          title: "MacPaint",
+          bounds: {
+            width: 440,
+            height: 350,
+          },
+        }),
+    ],
+    [
       "Calculator",
       () =>
         useDesktop.getState().open("calculator", {
