@@ -3,6 +3,7 @@ import { useDesktop, type WindowState } from "../store/desktopStore";
 import { getNode, isFolder } from "../filesystem/filesystem";
 import "./Finder.css";
 import { DRAG_TYPE, TRASH } from "../filesystem/trash";
+import { getKind } from "../filesystem/fileTypes";
 
 export default function Finder({ win }: { win: WindowState }) {
   const root = useFS((s) => s.root);
@@ -27,7 +28,16 @@ export default function Finder({ win }: { win: WindowState }) {
               )
             }
             onDoubleClick={() => {
-              open(isFolder(child) ? "explorer" : "notepad", {
+              const kind = getKind(child);
+
+              const app =
+                kind === "folder"
+                  ? "explorer"
+                  : kind === "image"
+                    ? "paint"
+                    : "notepad";
+
+              open(app, {
                 title: child.name,
                 props: {
                   path: [...path, child.name],

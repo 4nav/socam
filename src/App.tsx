@@ -55,7 +55,7 @@ export default function App() {
         {windows.map((w) => (
           <Window key={w.id} win={w}>
             {w.appId === "paint" ? (
-              <Paint />
+              <Paint win={w} />
             ) : w.appId === "calculator" ? (
               <Calculator />
             ) : w.appId === "puzzle" ? (
